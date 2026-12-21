@@ -14,8 +14,8 @@
   <meta property="og:image" content="https://flowith-ai.github.io/six-realms-of-rebirth/assets/meru.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" as="image" href="assets/meru.jpg">
-  <link rel="stylesheet" href="style.css">
-  <script src="drop.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="drop.js?v=2" defer></script>
 </head>
 <body>
   <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -74,11 +74,12 @@
           <h2 data-en="Get the film kit">领取开源套件</h2>
           <p class="summary" data-en="Rewrite the six inscriptions and sign the wheel. Keep the original camera movement and soundtrack.">为六道重新题字，在轮心留下你的落款。保留原片的一镜到底运镜和原声。</p>
 
-          <form id="claim" novalidate autocomplete="off">
+          <p id="pending" role="status" data-en="The kit is not available yet. Watch the film now or refresh shortly.">领取暂未开放，请稍后刷新。现在可以先看完整影片。</p>
+          <form id="claim" hidden novalidate autocomplete="off">
             <div class="row">
               <span class="step">1</span>
               <div class="instruction">
-                <strong data-en="Copy the link to the X post">复制 X 帖子链接</strong>
+                <strong data-en="Copy the original X post link">复制《六道轮回》X 原帖链接</strong>
                 <a class="subtle" id="post" target="_blank" rel="noopener noreferrer" hidden>
                   <span data-en="Open post">打开原帖</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg>
                 </a>
@@ -98,35 +99,36 @@
             <button class="primary" type="submit">
               <span data-en="Get the kit">一键领取</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
             </button>
-            <p id="privacy" class="fine" data-en="Checked on this device. No login or repost required.">本地校验，不上传链接，无需登录或转发</p>
+            <p id="privacy" class="fine" data-en="Only the original post works. Checked locally, no repost needed.">仅限本次发布的原帖。本地校验，无需转发。</p>
           </form>
 
           <section id="available" hidden aria-labelledby="ready">
             <h3 id="ready" tabindex="-1" data-en="Your kit is ready">套件已解锁</h3>
-            <a class="primary" href="https://github.com/flowith-ai/six-realms-of-rebirth/archive/refs/heads/main.zip">
+            <a class="primary" id="archive">
               <span data-en="Download source · ZIP">下载源码 · ZIP</span><svg class="icon" aria-hidden="true"><use href="#download"/></svg>
             </a>
             <p class="fine" data-en="Unzip and follow the README to customize the film.">解压后打开 README，按说明替换题字与落款。</p>
+            <a id="community" target="_blank" rel="noopener noreferrer" hidden>
+              <span data-en="Remix on Flowith">在 Flowith 做同款</span>
+              <small data-en="Paid template">付费模板</small>
+              <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+            </a>
+            <a id="source" class="subtle" target="_blank" rel="noopener noreferrer">
+              <span data-en="Open GitHub repository">访问 GitHub 开源仓库</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+            </a>
           </section>
-          <a id="community" target="_blank" rel="noopener noreferrer" hidden>
-            <span data-en="Remix on Flowith">在 Flowith 做同款</span>
-            <small data-en="Paid template">付费模板</small>
-            <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
-          </a>
-          <a id="source" class="subtle" href="https://github.com/flowith-ai/six-realms-of-rebirth" target="_blank" rel="noopener noreferrer">
-            <span data-en="Go straight to GitHub">直接访问 GitHub 开源仓库</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg>
-          </a>
-          <noscript><p>可直接访问上方 GitHub 仓库。Enable JavaScript to view film stills and play the film.</p></noscript>
+          <noscript><p>请启用 JavaScript 以校验原帖链接。Enable JavaScript to verify the post link.</p></noscript>
         </div>
       </div>
     </section>
 
     <section class="wrap details" aria-labelledby="original">
       <div class="original">
-        <h2 id="original" data-en="Download the film">下载原片</h2>
-        <div class="editions">
-          <a class="subtle" id="zh-film" href="https://github.com/flowith-ai/six-realms-of-rebirth/releases/download/v1.0.0/six-realms-zh.mp4"><svg class="icon" aria-hidden="true"><use href="#download"/></svg><span data-en="Original Chinese · floflo.me">中文原版 · floflo.me</span></a>
-          <a class="subtle" id="en-film" href="https://github.com/flowith-ai/six-realms-of-rebirth/releases/download/v1.0.0/six-realms-en.mp4"><svg class="icon" aria-hidden="true"><use href="#download"/></svg><span data-en="English · flowith.io">英文 · flowith.io</span></a>
+        <h2 id="original" data-en="Original films">中英双版原片</h2>
+        <p id="locked-films" data-en="Downloads included in the kit">随开源套件一同领取</p>
+        <div class="editions" id="downloads" hidden>
+          <a class="subtle" id="zh-film"><svg class="icon" aria-hidden="true"><use href="#download"/></svg><span data-en="Original Chinese · floflo.me">中文原版 · floflo.me</span></a>
+          <a class="subtle" id="en-film"><svg class="icon" aria-hidden="true"><use href="#download"/></svg><span data-en="English · flowith.io">英文 · flowith.io</span></a>
         </div>
       </div>
       <dl>
@@ -139,7 +141,7 @@
 
   <footer class="wrap">
     <span data-en="The film is available in Chinese and English. The original 3D assets are excluded.">中英双版共享同一镜头与原声。开源套件不含原始 3D 素材。</span>
-    <a class="subtle" href="https://github.com/flowith-ai/six-realms-of-rebirth/blob/main/CREDITS.md" target="_blank" rel="noopener noreferrer">
+    <a class="subtle" href="credits.txt" target="_blank" rel="noopener noreferrer">
       <span data-en="Credits &amp; licenses">署名与许可</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg>
     </a>
   </footer>
@@ -149,14 +151,14 @@
       <h2 id="player-title" data-en="Six Realms of Rebirth">六道轮回 · 生灭</h2>
       <button type="button" id="close" aria-label="关闭" data-label="Close" autofocus>×</button>
     </div>
-    <video id="video" controls loop playsinline preload="none" poster="assets/meru.jpg"></video>
+    <video id="video" controls controlslist="nodownload" loop playsinline preload="none" poster="assets/meru.jpg"></video>
     <div class="tracks" role="group" aria-label="影片语言" data-label="Film language">
       <button type="button" data-track="zh" aria-pressed="true">中文 · flowith.io</button>
       <button type="button" data-track="en" aria-pressed="false">English · flowith.io</button>
     </div>
     <div class="fallback">
       <span id="video-message" role="status"></span>
-      <a class="subtle" id="video-link">
+      <a class="subtle" id="video-link" hidden>
         <svg class="icon" aria-hidden="true"><use href="#download"/></svg>
         <span data-en="Download MP4">下载原片</span>
       </a>
