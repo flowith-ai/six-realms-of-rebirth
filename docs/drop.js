@@ -91,7 +91,7 @@ function activate() {
   async function loadRelease() {
     if (release) return;
     try {
-      const response = await fetch('links.json?v=2', {cache:'no-store', credentials:'omit', redirect:'error'});
+      const response = await fetch('links.json?v=3', {cache:'no-store', credentials:'omit', redirect:'error'});
       if (!response.ok) return;
       const data = await response.json();
       const post = postKey(data.post);
