@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101110">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>六道轮回 · 生灭 — Six Realms of Rebirth — Flowith Drops</title>
+  <meta name="description" content="观看《六道轮回 · 生灭》中英双版。60 秒一镜穿越六道，保留原片运镜与声音，自定义题字与轮心落款。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="六道轮回 · 生灭 — Six Realms of Rebirth">
+  <meta property="og:description" content="从轮心出发，穿越六道，回到死主怀中。">
+  <meta property="og:image" content="https://flowith-ai.github.io/six-realms-of-rebirth/assets/meru.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="image" href="assets/meru.jpg">
+  <link rel="stylesheet" href="style.css">
+  <script src="drop.js" defer></script>
+</head>
+<body>
+  <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5H7m12 0v12"/></symbol>
+    <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6 10H3v11h18V10h-3"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v14m-5-5 5 5 5-5M3 16v5h18v-5"/></symbol>
+    <symbol id="bloom" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="3"/>
+      <g id="petals"><ellipse cx="20" cy="20" rx="7" ry="18"/><ellipse cx="20" cy="20" rx="18" ry="7"/></g>
+      <use href="#petals" transform="rotate(45 20 20)"/>
+    </symbol>
+  </svg>
+  <header>
+    <div class="wrap navbar">
+      <span class="wordmark">Flowith <span>Drops</span></span>
+      <div class="actions">
+        <button type="button" id="language" lang="en">EN</button>
+        <button type="button" id="copy">
+          <svg class="icon" aria-hidden="true"><use href="#share"/></svg>
+          <span data-en="Share">分享</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="stage" aria-labelledby="film-title">
+      <div class="still" aria-hidden="true">
+        <img id="scene" src="assets/meru.jpg" alt="" width="2048" height="858" fetchpriority="high">
+      </div>
+      <div class="wrap grid">
+        <div class="hero">
+          <div class="identity">
+            <div class="eyebrow" aria-hidden="true"><svg class="icon" viewBox="0 0 40 40"><use href="#bloom"/></svg><span data-en="One continuous shot">Six Realms of Rebirth</span></div>
+            <h1 id="film-title" data-en="Six Realms of Rebirth">六道轮回 · 生灭</h1>
+            <p data-en="Fly through six realms and return to the arms of the Lord of Death.">从轮心出发，穿越六道，回到死主怀中。</p>
+            <button type="button" id="play">
+              <span class="play-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span>
+              <span data-en="Watch the film">观看完整影片</span>
+              <span class="time">01:00</span>
+            </button>
+          </div>
+          <div class="reel" role="group" aria-label="原作剧照" data-label="Film stills">
+            <button type="button" aria-pressed="true" aria-label="须弥山" data-label="Mount Meru"><img alt="" src="assets/meru.jpg"></button>
+            <button type="button" aria-pressed="false" aria-label="死主抱轮" data-label="Lord of Death"><img alt="" src="assets/wheel.jpg"></button>
+            <button type="button" aria-pressed="false" aria-label="罗睺逐日" data-label="Rahu"><img alt="" src="assets/rahu.jpg"></button>
+            <button type="button" aria-pressed="false" aria-label="雨城灯火" data-label="Rain over the city"><img alt="" src="assets/city.jpg"></button>
+            <button type="button" aria-pressed="false" aria-label="随流浮沉" data-label="The ocean"><img alt="" src="assets/ocean.jpg"></button>
+            <button type="button" aria-pressed="false" aria-label="六道轮回" data-label="The wheel"><img alt="" src="assets/cycle.jpg"></button>
+            <span class="index"><b id="index">01</b> / 06</span>
+          </div>
+        </div>
+
+        <div class="kit">
+          <div class="eyebrow tag" data-en="Open source">免费开源</div>
+          <h2 data-en="Get the film kit">领取开源套件</h2>
+          <p class="summary" data-en="Rewrite the six inscriptions and sign the wheel. Keep the original camera movement and soundtrack.">为六道重新题字，在轮心留下你的落款。保留原片的一镜到底运镜和原声。</p>
+
+          <form id="claim" novalidate autocomplete="off">
+            <div class="row">
+              <span class="step">1</span>
+              <div class="instruction">
+                <strong data-en="Copy the link to the X post">复制 X 帖子链接</strong>
+                <a class="subtle" id="post" target="_blank" rel="noopener noreferrer" hidden>
+                  <span data-en="Open post">打开原帖</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+                </a>
+                <p class="hint"><svg class="icon" aria-hidden="true"><use href="#share"/></svg><span data-en="Share">分享</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><span data-en="Copy link">复制链接</span></p>
+              </div>
+            </div>
+            <div class="row">
+              <span class="step">2</span>
+              <label for="post-url" data-en="Paste the link here">粘贴到这里</label>
+            </div>
+            <div class="field">
+              <input id="post-url" type="url" inputmode="url" spellcheck="false" autocapitalize="none"
+                     maxlength="2048" placeholder="https://x.com/…/status/…" aria-describedby="issue privacy">
+              <button type="button" id="paste" data-en="Paste">粘贴</button>
+            </div>
+            <div id="issue" role="alert"></div>
+            <button class="primary" type="submit">
+              <span data-en="Get the kit">一键领取</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+            </button>
+            <p id="privacy" class="fine" data-en="Checked on this device. No login or repost required.">本地校验，不上传链接，无需登录或转发</p>
+          </form>
+
+          <section id="available" hidden aria-labelledby="ready">
+            <h3 id="ready" tabindex="-1" data-en="Your kit is ready">套件已解锁</h3>
+            <a class="primary" href="https://github.com/flowith-ai/six-realms-of-rebirth/archive/refs/heads/main.zip">
+              <span data-en="Download source · ZIP">下载源码 · ZIP</span><svg class="icon" aria-hidden="true"><use href="#download"/></svg>
+            </a>
+            <p class="fine" data-en="Unzip and follow the README to customize the film.">解压后打开 README，按说明替换题字与落款。</p>
+          </section>
+          <a id="community" target="_blank" rel="noopener noreferrer" hidden>
+            <span data-en="Remix on Flowith">在 Flowith 做同款</span>
+            <small data-en="Paid template">付费模板</small>
+            <svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+          </a>
+          <a id="source" class="subtle" href="https://github.com/flowith-ai/six-realms-of-rebirth" target="_blank" rel="noopener noreferrer">
+            <span data-en="Go straight to GitHub">直接访问 GitHub 开源仓库</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+          </a>
+          <noscript><p>可直接访问上方 GitHub 仓库。Enable JavaScript to view film stills and play the film.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap details" aria-labelledby="original">
+      <div class="original">
+        <h2 id="original" data-en="Download the film">下载原片</h2>
+        <div class="editions">
+          <a class="subtle" id="zh-film" href="https://github.com/flowith-ai/six-realms-of-rebirth/releases/download/v1.0.0/six-realms-zh.mp4"><svg class="icon" aria-hidden="true"><use href="#download"/></svg><span data-en="Original Chinese · floflo.me">中文原版 · floflo.me</span></a>
+          <a class="subtle" id="en-film" href="https://github.com/flowith-ai/six-realms-of-rebirth/releases/download/v1.0.0/six-realms-en.mp4"><svg class="icon" aria-hidden="true"><use href="#download"/></svg><span data-en="English · flowith.io">英文 · flowith.io</span></a>
+        </div>
+      </div>
+      <dl>
+        <div><dt data-en="Seconds in one take">一镜到底</dt><dd>60<span>s</span></dd></div>
+        <div><dt data-en="Frames at 30 fps">帧 · 30 fps</dt><dd>1,800</dd></div>
+        <div><dt data-en="Original resolution">原片分辨率</dt><dd>2048<span class="times">×</span>858</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span data-en="The film is available in Chinese and English. The original 3D assets are excluded.">中英双版共享同一镜头与原声。开源套件不含原始 3D 素材。</span>
+    <a class="subtle" href="https://github.com/flowith-ai/six-realms-of-rebirth/blob/main/CREDITS.md" target="_blank" rel="noopener noreferrer">
+      <span data-en="Credits &amp; licenses">署名与许可</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg>
+    </a>
+  </footer>
+  <div id="toast" role="status"></div>
+  <dialog id="cinema" aria-labelledby="player-title">
+    <div class="cinema-header">
+      <h2 id="player-title" data-en="Six Realms of Rebirth">六道轮回 · 生灭</h2>
+      <button type="button" id="close" aria-label="关闭" data-label="Close" autofocus>×</button>
+    </div>
+    <video id="video" controls loop playsinline preload="none" poster="assets/meru.jpg"></video>
+    <div class="tracks" role="group" aria-label="影片语言" data-label="Film language">
+      <button type="button" data-track="zh" aria-pressed="true">中文 · flowith.io</button>
+      <button type="button" data-track="en" aria-pressed="false">English · flowith.io</button>
+    </div>
+    <div class="fallback">
+      <span id="video-message" role="status"></span>
+      <a class="subtle" id="video-link">
+        <svg class="icon" aria-hidden="true"><use href="#download"/></svg>
+        <span data-en="Download MP4">下载原片</span>
+      </a>
+    </div>
+  </dialog>
+</body>
+</html>
